@@ -1,0 +1,21 @@
+# =====================================================
+# Analysis - application.yml
+# =====================================================
+server:
+  port: 8083
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/smart_teaching_analysis?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: ${DB_PASSWORD}
+
+logging:
+  level:
+    com.zuming.lujiashun: DEBUG

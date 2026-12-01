@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧教学平台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginPage" class="login-container">
+  <div class="login-box">
+    <h1>智慧教学平台</h1>
+    <p class="subtitle">AI 驱动的智能备课与批改系统</p>
+    <div id="loginForm">
+      <div class="form-group"><label>用户名</label><input id="loginUsername" placeholder="请输入用户名"></div>
+      <div class="form-group"><label>密码</label><input id="loginPassword" type="password" placeholder="请输入密码"></div>
+      <button class="btn btn-primary" onclick="login()">登 录</button>
+      <div style="display:flex;justify-content:center;gap:24px;margin-top:14px">
+        <p class="link-text" onclick="showTeacherRegister()">教师注册</p>
+        <p class="link-text" onclick="showStudentRegister()">学生注册</p>
+      </div>
+    </div>
+    <div id="teacherRegisterForm" style="display:none">
+      <div class="form-group"><label>用户名</label><input id="tRegUsername" placeholder="至少3位"></div>
+      <div class="form-group"><label>密码</label><input id="tRegPassword" type="password" placeholder="至少6位"></div>
+      <div class="form-group"><label>电话</label><input id="tRegPhone" placeholder="请输入手机号"></div>
+      <div class="form-group"><label>学校</label><input id="tRegSchool" placeholder="请输入学校名称"></div>
+      <div class="form-group"><label>学科</label><input id="tRegSubject" placeholder="如：语文"></div>
+      <button class="btn btn-primary" onclick="teacherRegister()">教师注册</button>
+      <p class="link-text" onclick="showLogin()">返回登录</p>
+    </div>
+    <div id="studentRegisterForm" style="display:none">
+      <div class="form-group"><label>用户名</label><input id="sRegUsername" placeholder="至少3位"></div>
+      <div class="form-group"><label>密码</label><input id="sRegPassword" type="password" placeholder="至少6位"></div>
+      <div class="form-group"><label>真实姓名</label><input id="sRegName" placeholder="你的真实姓名（可选，不填则使用用户名）"></div>
+      <div class="form-group"><label>学校</label><input id="sRegSchool" placeholder="请输入学校名称"></div>
+      <div class="form-group"><label>年级</label><input id="sRegGrade" placeholder="如：三年级"></div>
+      <div class="form-group"><label>班级</label><input id="sRegClass" placeholder="如：1班"></div>
+      <button class="btn btn-primary" onclick="studentRegister()">学生注册</button>
+      <p class="link-text" onclick="showLogin()">返回登录</p>
+    </div>
+  </div>
+</div>
+<div id="appPage" class="app-layout">
+  <div class="topbar"><div class="logo">智慧教学平台</div><div class="user-info"><div class="user-dropdown" id="userDropdown"><span id="displayName" class="user-name-display" onclick="toggleDropdown(event)"></span><div class="dropdown-menu" id="dropdownMenu"><a onclick="closeDropdown();openProfilePage()">👤 个人资料</a><a onclick="closeDropdown();logout()">🚪 退出登录</a></div></div></div></div></div>
+  <div class="main-content">
+    <div class="sidebar">
+      <a class="active" data-page="dashboard">首页</a>
+      <a data-page="lesson-prep">备课管理</a>
+      <a data-page="homework">作业管理</a>
+      <a data-page="student-work">学生作业</a>
+      <a data-page="marking">作业批改</a>
+      <a data-page="student-homework">📝 提交作业</a>
+    </div>
+    <div class="content" id="mainContent">
+      <div id="page-dashboard" class="page active"><div class="card"><h2>欢迎使用智慧教学平台</h2><p style="color:#666;line-height:2" id="dashboardIntro">AI 备课——一键生成教学大纲、教案、课堂提问、课件大纲、课后作业<br>作业管理——布置作业、学生答题、自动批改、AI 主观题批改<br>AI 批改——智能分析主观题答案，给出评分和详细反馈<br>在线编辑——对 AI 生成内容进行在线编辑和调整</p></div></div>
+      <div id="page-lesson-prep" class="page">
+        <div class="card"><h2>AI 智能备课</h2>
+          <div class="row">
+            <div class="form-group"><label>学科</label><input id="lpSubject"></div>
+            <div class="form-group"><label>年级</label><select id="lpGrade"><option value="一年级">一年级</option><option value="二年级">二年级</option><option value="三年级">三年级</option><option value="四年级">四年级</option><option value="五年级">五年级</option><option value="六年级">六年级</option><option value="初一">初一</option><option value="初二">初二</option><option value="初三">初三</option><option value="高一">高一</option><option value="高二">高二</option><option value="高三">高三</option></select></div>
+            <div class="form-group"><label>课题</label><input id="lpTitle" placeholder="请输入课题"></div>
+            <div class="form-group"><label>生成类型</label><select id="lpType"><option value="ALL">一键生成全部</option><option value="SYLLABUS">只生成教学大纲</option><option value="LESSON_PLAN">只生成详细教案</option><option value="QUESTIONS">只生成课堂提问</option><option value="COURSEWARE_OUTLINE">只生成课件大纲</option><option value="HOMEWORK">只生成课后作业</option></select></div>
+          </div>
+          <button class="btn btn-primary" style="width:auto;margin-top:12px;padding:10px 40px" onclick="generateLessonPrep()">开始生成</button>
+          <div id="lpResult" class="result-box" style="display:none"></div>
+        </div>
+        <div class="card"><h2>备课记录</h2>
+          <div class="inline-form"><input id="lpFilterSubject" placeholder="学科筛选"><input id="lpFilterGrade" placeholder="年级筛选"><button class="btn btn-info" style="width:auto" onclick="listLessonPrep()">查询</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>课题</th><th>学科</th><th>年级</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="lpTableBody"><tr><td colspan="7" style="text-align:center;color:#999">点击"查询"加载数据</td></tr></tbody></table></div>
+        </div>
+      </div>
+      <div id="page-homework" class="page">
+        <div class="card"><h2 id="hwFormTitle">布置作业</h2>
+          <input type="hidden" id="hwEditId" value="">
+          <div class="row"><div class="form-group"><label>作业标题</label><input id="hwTitle" value=""></div><div class="form-group"><label>学科</label><input id="hwSubject" value=""></div><div class="form-group"><label>年级</label><input id="hwGrade" value=""></div></div>
+          <div class="form-group"><label>作业描述（可选）</label><input id="hwDesc" placeholder="如：请认真完成以下题目"></div>
+          <div class="hw-builder">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <span style="font-size:15px;font-weight:600;color:#333">题目列表</span>
+              <button type="button" class="btn btn-info" style="width:auto;padding:6px 18px;font-size:13px" onclick="addQuestion()">+ 添加题目</button>
+            </div>
+            <div id="hwQuestionList"></div>
+          </div>
+          <button class="btn btn-primary" style="width:auto;padding:10px 40px;margin-top:16px" id="hwSubmitBtn" onclick="submitHomeworkForm()">布置作业</button>
+          <button class="btn" style="width:auto;padding:10px 24px;margin-top:16px;margin-left:12px;background:#8c8c8c;color:#fff;display:none" id="hwCancelEditBtn" onclick="cancelEditHomework()">取消编辑</button>
+          <div id="hwCreateResult" class="result-box" style="display:none"></div>
+        </div>
+        <div class="card"><h2>📋 我的作业</h2>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>标题</th><th>学科</th><th>年级</th><th>总分</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="hwMyTableBody"><tr><td colspan="8" style="text-align:center;color:#999">正在加载…</td></tr></tbody></table></div>
+          <div id="hwDetail" class="result-box" style="display:none"></div>
+        </div>
+      </div>
+      <div id="page-student-work" class="page">
+        <div class="card"><h2>👥 学生作业</h2>
+          <div id="tchSubResult" style="display:none"></div>
+          <div style="text-align:center;color:#999;padding:12px" id="tchSubEmpty">正在加载学生提交…</div>
+        </div>
+      </div>
+      <div id="page-marking" class="page">
+        <div class="card"><h2>🤖 AI 批改</h2>
+          <div class="inline-form">
+            <input id="aiTeacherSearch" placeholder="输入教师ID或用户名搜索">
+            <button class="btn btn-info" style="width:auto" onclick="searchTeacherForAI()">搜索教师</button>
+          </div>
+          <div id="aiTeacherList" style="margin-top:8px"></div>
+          <div id="aiUnmarkedList" style="margin-top:12px"></div>
+          <button id="aiMarkSelectedBtn" class="btn btn-warning" style="width:auto;padding:10px 40px;margin-top:12px;display:none" onclick="aiMarkSelected()">🤖 AI批改选中题目</button>
+          <div id="aiMarkResult" class="result-box" style="display:none"></div>
+        </div>
+        <div class="card"><h2>📝 作业评价</h2>
+          <div class="row">
+            <div class="form-group"><label>作业ID</label><input id="evalHomeworkId" placeholder="输入作业ID"></div>
+            <div class="form-group"><label>学生ID</label><input id="evalStudentId" placeholder="输入学生ID"></div>
+          </div>
+          <div class="inline-form">
+            <button class="btn btn-info" style="width:auto" onclick="loadStudentForEvaluation()">加载答题</button>
+            <button class="btn btn-success" style="width:auto;display:none" id="evalGenerateBtn" onclick="generateAiEvaluation()">🤖 AI 生成评语</button>
+            <button class="btn" style="width:auto;background:#f0f0f0;color:#666" onclick="loadSavedEvaluation()">加载已有评语</button>
+          </div>
+          <div id="evalAnswers" style="margin-top:12px"></div>
+          <div class="form-group" style="margin-top:12px"><label>评价内容（可直接编辑修改）</label><textarea id="evalContent" rows="6" placeholder="AI 生成或自行撰写评价…"></textarea></div>
+          <button class="btn btn-primary" style="width:auto;padding:10px 40px" onclick="saveEvaluation()">💾 保存评价</button>
+          <div id="evalResult" class="result-box" style="display:none"></div>
+        </div>
+        <div class="card"><h2>✏️ 手动批改</h2>
+          <div class="row">
+            <div class="form-group"><label>作业ID</label><input id="manualHwId" placeholder="输入作业ID"></div>
+            <div class="form-group"><label>学生ID</label><input id="manualStuId" placeholder="输入学生ID"></div>
+          </div>
+          <button class="btn btn-info" style="width:auto" onclick="loadManualMarkStudent()">加载学生答题</button>
+          <div id="manualMarkForm" style="margin-top:12px"></div>
+          <button id="manualMarkSaveBtn" class="btn btn-primary" style="width:auto;padding:10px 40px;margin-top:12px;display:none" onclick="saveAllManualMarks()">💾 保存手动批改</button>
+          <div id="manualMarkResult" class="result-box" style="display:none"></div>
+        </div>
+      </div>
+      <div id="page-student-homework" class="page">
+        <div class="card" id="shwListCard"><h2>作业列表</h2>
+          <div style="margin-bottom:12px;font-size:14px;color:#1d39c4;font-weight:500;display:none" id="shwStudentInfo"></div>
+          <div class="inline-form"><button class="btn btn-info" style="width:auto" onclick="studentListHomework()">刷新列表</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>标题</th><th>学科</th><th>总分</th><th>布置教师</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="shwTableBody"><tr><td colspan="8" style="text-align:center;color:#999">正在加载作业列表…</td></tr></tbody></table></div>
+        </div>
+        <div class="card" id="shwDetailCard" style="display:none"><h2>作业详情与提交</h2>
+          <div class="inline-form"><button class="btn" style="width:auto;background:#f0f0f0;color:#666" onclick="studentBackToList()">← 返回列表</button></div>
+          <div id="shwDetail" class="result-box" style="display:none"></div>
+          <div id="shwSubmitArea" style="display:none">
+            <div style="margin-top:16px"><span style="font-weight:600;font-size:15px">✏️ 填写你的答案</span></div>
+            <div id="shwAnswerInputs"></div>
+            <button class="btn btn-success" style="width:auto;padding:10px 40px;margin-top:16px" onclick="studentSubmitAnswers()">提交答案</button>
+            <div id="shwSubmitResult" class="result-box" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+      <div id="page-profile" class="page">
+        <div class="card"><h2>👤 个人资料</h2>
+          <div id="profileView">
+            <div id="profileLoading" style="text-align:center;padding:24px;color:#999">加载中…</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

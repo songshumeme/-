@@ -1,0 +1,44 @@
+# =====================================================
+# Auth - application.yml
+# =====================================================
+server:
+  port: 8081
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  # 数据源（按需配置）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/smart_teaching_auth?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: ${DB_PASSWORD}
+
+  # JPA 自动建表（开发环境可开启，生产环境关掉）
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+  # Redis（Token 存储）
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:
+      database: 0
+
+# JWT 配置
+jwt:
+  # 签名密钥（通过环境变量注入，至少 256bit）
+  secret: ${JWT_SECRET}
+  # Token 过期时间（毫秒），默认 24 小时
+  expire: 86400000
+
+logging:
+  level:
+    com.zuming.lujiashun: DEBUG

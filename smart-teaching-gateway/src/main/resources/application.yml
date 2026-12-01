@@ -1,0 +1,66 @@
+# =====================================================
+# Gateway - application.yml
+# 本地默认配置（可被 Nacos 配置中心覆盖）
+# =====================================================
+server:
+  port: 8088
+
+spring:
+  # WebFlux 编码配置（Gateway 基于 WebFlux，非 Servlet）
+  codec:
+    max-in-memory-size: 10MB
+
+  cloud:
+    gateway:
+      # ============ 路由规则 ============
+      routes:
+        # 认证授权服务
+        - id: auth-service
+          uri: lb://smart-teaching-auth
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        # 教师核心业务服务
+        - id: teacher-service
+          uri: lb://smart-teaching-teacher
+          predicates:
+            - Path=/api/teacher/**
+          filters:
+            - StripPrefix=1
+
+        # 数据分析服务
+        - id: analysis-service
+          uri: lb://smart-teaching-analysis
+          predicates:
+            - Path=/api/analysis/**
+          filters:
+            - StripPrefix=1
+
+        # AI 能力服务
+        - id: ai-service
+          uri: lb://smart-teaching-ai
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+
+      # ============ 全局跨域 ============
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+# JWT 配置（与 auth 服务保持一致）
+jwt:
+  secret: ${JWT_SECRET}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    com.zuming.lujiashun: DEBUG
